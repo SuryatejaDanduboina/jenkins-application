@@ -1,56 +1,34 @@
 pipeline {
-
     agent any
  
     stages {
  
         stage('Checkout') {
-
             steps {
-
+                echo 'Checking out source code...'
                 checkout scm
-
             }
-
         }
  
         stage('Build') {
-
             steps {
-
                 echo 'Building the application...'
-
-                sh 'ls -la'
-
+                bat 'dir'
             }
-
         }
  
         stage('Test') {
-
             steps {
-
                 echo 'Testing the application...'
-
-                sh 'test -f index.html'
-
+                bat 'if exist index.html (echo index.html exists) else (exit /b 1)'
             }
-
         }
  
         stage('Docker Build') {
-
             steps {
-
                 echo 'Building Docker image...'
-
-                sh 'docker build -t jenkins-docker-assignment:latest .'
-
+                bat 'docker build -t jenkins-docker-app .'
             }
-
         }
-
     }
-
 }
- 
